@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Mixer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f6f9;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        select, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #resultBox {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Simple Color Mixer</h2>
+
+    <select id="color1">
+        <option value="">Select First Color</option>
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="yellow">Yellow</option>
+    </select>
+
+    <select id="color2">
+        <option value="">Select Second Color</option>
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="yellow">Yellow</option>
+    </select>
+
+    <button onclick="mixColors()">Mix Colors</button>
+
+    <div id="resultBox"></div>
+</div>
+
+<script>
+function mixColors() {
+    let c1 = document.getElementById("color1").value;
+    let c2 = document.getElementById("color2").value;
+    let result = document.getElementById("resultBox");
+
+    if (!c1 || !c2) {
+        result.innerHTML = "Please select both colors!";
+        result.style.backgroundColor = "gray";
+        return;
+    }
+
+    let mix = "";
+
+    if ((c1 === "red" && c2 === "blue") || (c1 === "blue" && c2 === "red")) {
+        mix = "purple";
+    }
+    else if ((c1 === "red" && c2 === "yellow") || (c1 === "yellow" && c2 === "red")) {
+        mix = "orange";
+    }
+    else if ((c1 === "blue" && c2 === "yellow") || (c1 === "yellow" && c2 === "blue")) {
+        mix = "green";
+    }
+    else if (c1 === c2) {
+        mix = c1;
+    }
+    else {
+        mix = "brown";
+    }
+
+    result.innerHTML = "Resulting Color: " + mix.toUpperCase();
+    result.style.backgroundColor = mix;
+}
+</script>
+
+</body>
+</html>
